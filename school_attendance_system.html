@@ -1,0 +1,542 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.app{min-height:600px;background:var(--color-background-tertiary)}
+.nav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500}
+.nav-brand i{font-size:22px;color:#1D9E75}
+.nav-tabs{display:flex;gap:4px}
+.tab-btn{padding:8px 18px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:transparent;cursor:pointer;font-size:13px;font-weight:500;color:var(--color-text-secondary);transition:all 0.15s}
+.tab-btn.active{background:#E1F5EE;border-color:#1D9E75;color:#0F6E56}
+.tab-btn:hover:not(.active){background:var(--color-background-secondary)}
+.user-badge{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-text-secondary)}
+.avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+.av-teal{background:#E1F5EE;color:#0F6E56}
+.av-blue{background:#E6F1FB;color:#185FA5}
+.page{display:none;padding:1.5rem}
+.page.active{display:block}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:1.5rem}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem}
+.stat-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.stat-val{font-size:22px;font-weight:500}
+.stat-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.green{color:#1D9E75}.red{color:#E24B4A}.amber{color:#BA7517}.blue{color:#185FA5}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.card-title{font-size:15px;font-weight:500}
+.card-subtitle{font-size:12px;color:var(--color-text-secondary)}
+.btn{padding:7px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:all 0.15s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-primary{background:#1D9E75;border-color:#1D9E75;color:#fff}
+.btn-primary:hover{background:#0F6E56}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-danger{background:#FCEBEB;border-color:#E24B4A;color:#A32D2D}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th{text-align:left;padding:8px 10px;color:var(--color-text-secondary);font-weight:500;font-size:12px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.table td{padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle}
+.table tr:last-child td{border-bottom:none}
+.table tr:hover td{background:var(--color-background-secondary)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.badge-present{background:#E1F5EE;color:#0F6E56}
+.badge-absent{background:#FCEBEB;color:#A32D2D}
+.badge-late{background:#FAEEDA;color:#854F0B}
+.badge-holiday{background:#E6F1FB;color:#185FA5}
+.att-btn{width:32px;height:32px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:transparent;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.att-btn:hover{background:var(--color-background-secondary)}
+.att-btn.sel-p{background:#E1F5EE;border-color:#1D9E75;color:#0F6E56}
+.att-btn.sel-a{background:#FCEBEB;border-color:#E24B4A;color:#A32D2D}
+.att-btn.sel-l{background:#FAEEDA;border-color:#BA7517;color:#854F0B}
+.search-bar{display:flex;gap:8px;margin-bottom:1rem}
+.search-bar input,.search-bar select{padding:7px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary);flex:1}
+.progress-bar{height:6px;border-radius:3px;background:var(--color-background-secondary);overflow:hidden;margin-top:4px}
+.progress-fill{height:100%;border-radius:3px;transition:width 0.3s}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:var(--border-radius-md);font-size:12px;font-weight:500}
+.cal-header{font-size:11px;color:var(--color-text-tertiary);text-align:center;padding:4px 0}
+.cal-present{background:#E1F5EE;color:#0F6E56}
+.cal-absent{background:#FCEBEB;color:#A32D2D}
+.cal-late{background:#FAEEDA;color:#854F0B}
+.cal-today{outline:2px solid #1D9E75;outline-offset:1px}
+.cal-other{background:var(--color-background-secondary);color:var(--color-text-tertiary)}
+.cal-empty{opacity:0}
+.flex{display:flex}.gap-8{gap:8px}.gap-12{gap:12px}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.ml-auto{margin-left:auto}
+.notice{padding:10px 14px;border-radius:var(--border-radius-md);font-size:13px;border:0.5px solid;margin-bottom:1rem}
+.notice-info{background:#E6F1FB;border-color:#B5D4F4;color:#0C447C}
+.notice-success{background:#E1F5EE;border-color:#9FE1CB;color:#085041}
+.toast{position:fixed;bottom:20px;right:20px;padding:10px 16px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;z-index:999;display:none;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary)}
+.toast.show{display:flex}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.two-col{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.subject-tag{padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.dot-g{background:#1D9E75}.dot-r{background:#E24B4A}.dot-a{background:#BA7517}
+</style>
+
+<h2 class="sr-only">School Attendance Management System with Teacher and Student portals</h2>
+
+<div class="app">
+  <div class="nav">
+    <div class="nav-brand">
+      <i class="ti ti-school" aria-hidden="true"></i>
+      <span>AttendEase</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchRole('teacher')">
+        <i class="ti ti-chalkboard" aria-hidden="true"></i> Teacher
+      </button>
+      <button class="tab-btn" onclick="switchRole('student')">
+        <i class="ti ti-user-graduate" aria-hidden="true"></i> Student
+      </button>
+    </div>
+    <div class="user-badge" id="user-badge">
+      <div class="avatar av-teal" id="av">MK</div>
+      <span id="user-name">Mr. Khan</span>
+    </div>
+  </div>
+
+  <!-- TEACHER SECTION -->
+  <div class="page active" id="teacher-page">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Today's attendance</div>
+        <div class="stat-val green" id="t-today-pct">87%</div>
+        <div class="progress-bar"><div class="progress-fill" id="t-prog" style="width:87%;background:#1D9E75"></div></div>
+        <div class="stat-sub">26 of 30 present</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Classes today</div>
+        <div class="stat-val blue">4</div>
+        <div class="stat-sub">2 completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Students at risk</div>
+        <div class="stat-val red">3</div>
+        <div class="stat-sub">&lt;75% attendance</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">This week avg</div>
+        <div class="stat-val amber">82%</div>
+        <div class="stat-sub">Mon–today</div>
+      </div>
+    </div>
+
+    <!-- Mark attendance card -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title"><i class="ti ti-clipboard-check" aria-hidden="true" style="font-size:16px;vertical-align:-2px;margin-right:6px;color:#1D9E75"></i>Mark attendance</div>
+          <div class="card-subtitle">Monday, 22 June 2026</div>
+        </div>
+        <div class="flex gap-8 items-center">
+          <select id="class-select" style="padding:6px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary)" onchange="loadClass()">
+            <option value="10A">Grade 10-A · Math</option>
+            <option value="10B">Grade 10-B · Science</option>
+            <option value="11A">Grade 11-A · English</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="markAll('P')"><i class="ti ti-checks" aria-hidden="true"></i> All present</button>
+        </div>
+      </div>
+      <div class="search-bar">
+        <input type="text" placeholder="Search student..." id="student-search" oninput="filterStudents()">
+        <button class="btn btn-sm" onclick="markAll('A')"><i class="ti ti-x" aria-hidden="true"></i> All absent</button>
+      </div>
+      <table class="table" id="att-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Student name</th><th>Roll no.</th><th style="text-align:center">Present</th><th style="text-align:center">Late</th><th style="text-align:center">Absent</th><th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody id="att-body"></tbody>
+      </table>
+      <div style="display:flex;justify-content:flex-end;margin-top:1rem;gap:8px">
+        <button class="btn" onclick="showSummary()"><i class="ti ti-chart-bar" aria-hidden="true"></i> Preview</button>
+        <button class="btn btn-primary" onclick="saveAttendance()"><i class="ti ti-device-floppy" aria-hidden="true"></i> Save attendance</button>
+      </div>
+    </div>
+
+    <!-- Summary + Reports row -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Weekly overview</div>
+          <button class="btn btn-sm" onclick="sendPrompt('Generate a detailed attendance report for this week')">Export ↗</button>
+        </div>
+        <div id="weekly-bars"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Students at risk</div>
+          <span class="badge badge-absent">3 students</span>
+        </div>
+        <table class="table">
+          <tbody>
+            <tr><td><div class="flex items-center gap-8"><div class="avatar av-teal" style="width:26px;height:26px;font-size:10px">AK</div>Ayesha Khan</div></td><td><span class="badge badge-absent">68%</span></td><td><button class="btn btn-sm" onclick="sendPrompt('Send attendance warning to Ayesha Khan')">Notify ↗</button></td></tr>
+            <tr><td><div class="flex items-center gap-8"><div class="avatar av-blue" style="width:26px;height:26px;font-size:10px">RP</div>Rohan Patel</div></td><td><span class="badge badge-absent">71%</span></td><td><button class="btn btn-sm" onclick="sendPrompt('Send attendance warning to Rohan Patel')">Notify ↗</button></td></tr>
+            <tr><td><div class="flex items-center gap-8"><div class="avatar av-teal" style="width:26px;height:26px;font-size:10px">SB</div>Sara Bashir</div></td><td><span class="badge badge-late">74%</span></td><td><button class="btn btn-sm" onclick="sendPrompt('Send attendance warning to Sara Bashir')">Notify ↗</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Full class report -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Class attendance report</div>
+        <div class="flex gap-8">
+          <select style="padding:5px 8px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:12px;background:var(--color-background-primary);color:var(--color-text-primary)">
+            <option>This month</option><option>Last month</option><option>This term</option>
+          </select>
+          <button class="btn btn-sm" onclick="sendPrompt('Download full class attendance CSV')"><i class="ti ti-download" aria-hidden="true"></i> Export ↗</button>
+        </div>
+      </div>
+      <table class="table" id="report-table">
+        <thead><tr><th>Student</th><th>Present</th><th>Absent</th><th>Late</th><th>%</th><th>Status</th></tr></thead>
+        <tbody id="report-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- STUDENT SECTION -->
+  <div class="page" id="student-page">
+    <div class="notice notice-info">
+      <i class="ti ti-info-circle" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"></i>
+      <strong>Today:</strong> You have 3 classes scheduled. Biology class at 2:00 PM — attendance not yet marked.
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Overall attendance</div>
+        <div class="stat-val green">89%</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:89%;background:#1D9E75"></div></div>
+        <div class="stat-sub">53 of 60 days</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Days present</div>
+        <div class="stat-val green">53</div>
+        <div class="stat-sub">This term</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Days absent</div>
+        <div class="stat-val red">5</div>
+        <div class="stat-sub">2 excused</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Late arrivals</div>
+        <div class="stat-val amber">2</div>
+        <div class="stat-sub">This month</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- Calendar -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">June 2026</div>
+          <div class="flex gap-8">
+            <span class="badge badge-present"><span class="dot dot-g"></span>Present</span>
+            <span class="badge badge-absent"><span class="dot dot-r"></span>Absent</span>
+            <span class="badge badge-late"><span class="dot dot-a"></span>Late</span>
+          </div>
+        </div>
+        <div class="calendar-grid" id="cal-grid"></div>
+      </div>
+
+      <!-- Today's schedule -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Today's schedule</div>
+          <span class="card-subtitle">Monday, 22 June</span>
+        </div>
+        <div id="schedule-list"></div>
+      </div>
+    </div>
+
+    <!-- Subject-wise breakdown -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Subject-wise attendance</div>
+        <button class="btn btn-sm" onclick="sendPrompt('Show me detailed attendance breakdown with suggestions to improve')">Get advice ↗</button>
+      </div>
+      <table class="table">
+        <thead><tr><th>Subject</th><th>Teacher</th><th>Classes held</th><th>Attended</th><th>%</th><th>Status</th></tr></thead>
+        <tbody id="subject-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Leave application -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Apply for leave</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" id="leave-form">
+        <div>
+          <label style="font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:4px">From date</label>
+          <input type="date" id="leave-from" style="width:100%;padding:7px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary)">
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:4px">To date</label>
+          <input type="date" id="leave-to" style="width:100%;padding:7px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary)">
+        </div>
+        <div style="grid-column:1/-1">
+          <label style="font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:4px">Reason</label>
+          <textarea id="leave-reason" rows="2" style="width:100%;padding:7px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary);resize:none;font-family:var(--font-sans)"></textarea>
+        </div>
+        <div style="grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px">
+          <button class="btn" onclick="clearLeave()">Clear</button>
+          <button class="btn btn-primary" onclick="submitLeave()"><i class="ti ti-send" aria-hidden="true"></i> Submit request</button>
+        </div>
+      </div>
+      <div id="leave-history" style="margin-top:1rem"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="ti ti-circle-check" style="color:#1D9E75" aria-hidden="true"></i><span id="toast-msg"></span></div>
+
+<script>
+const students=[
+  {id:1,name:"Aarav Sharma",roll:"10A-01",p:0,a:0,l:0,status:"P"},
+  {id:2,name:"Ayesha Khan",roll:"10A-02",p:0,a:0,l:0,status:"P"},
+  {id:3,name:"Bilal Hassan",roll:"10A-03",p:0,a:0,l:0,status:"P"},
+  {id:4,name:"Divya Menon",roll:"10A-04",p:0,a:0,l:0,status:"P"},
+  {id:5,name:"Farhan Ahmed",roll:"10A-05",p:0,a:0,l:0,status:"P"},
+  {id:6,name:"Gita Rao",roll:"10A-06",p:0,a:0,l:0,status:"P"},
+  {id:7,name:"Hamid Malik",roll:"10A-07",p:0,a:0,l:0,status:"P"},
+  {id:8,name:"Ishita Bose",roll:"10A-08",p:0,a:0,l:0,status:"P"},
+  {id:9,name:"Javed Iqbal",roll:"10A-09",p:0,a:0,l:0,status:"A"},
+  {id:10,name:"Kavya Pillai",roll:"10A-10",p:0,a:0,l:0,status:"L"},
+];
+const reportData=[
+  {name:"Aarav Sharma",p:22,a:2,l:1,pct:88},
+  {name:"Ayesha Khan",p:17,a:7,l:1,pct:68},
+  {name:"Bilal Hassan",p:23,a:1,l:1,pct:92},
+  {name:"Divya Menon",p:21,a:3,l:1,pct:84},
+  {name:"Farhan Ahmed",p:24,a:0,l:1,pct:96},
+  {name:"Gita Rao",p:20,a:4,l:1,pct:80},
+  {name:"Hamid Malik",p:18,a:6,l:1,pct:71},
+  {name:"Ishita Bose",p:23,a:1,l:1,pct:92},
+];
+const subjects=[
+  {sub:"Mathematics",teacher:"Mr. Khan",held:22,att:21,pct:95},
+  {sub:"Science",teacher:"Ms. Sharma",held:20,att:18,pct:90},
+  {sub:"English",teacher:"Mr. Patel",held:18,att:15,pct:83},
+  {sub:"History",teacher:"Ms. Raza",held:16,att:12,pct:75},
+  {sub:"Geography",teacher:"Mr. Ali",held:14,att:11,pct:78},
+  {sub:"Biology",teacher:"Ms. Nair",held:12,att:9,pct:75},
+];
+const schedule=[
+  {time:"8:00 AM",sub:"Mathematics",room:"Room 12",status:"done"},
+  {time:"9:30 AM",sub:"Science",room:"Lab 2",status:"done"},
+  {time:"11:00 AM",sub:"English",room:"Room 8",status:"pending"},
+  {time:"2:00 PM",sub:"Biology",room:"Lab 1",status:"upcoming"},
+];
+const leaveHistory=[
+  {from:"2026-06-01",to:"2026-06-01",reason:"Medical appointment",status:"Approved"},
+  {from:"2026-05-20",to:"2026-05-21",reason:"Family event",status:"Approved"},
+];
+const calData={
+  1:"P",2:"P",3:"P",4:"P",5:"P",
+  8:"P",9:"P",10:"A",11:"P",12:"P",
+  15:"A",16:"P",17:"L",18:"P",19:"P",
+  22:"P"
+};
+const weekDays=["M","T","W","T","F"];
+const weekData=[{d:"Mon",p:28},{d:"Tue",p:25},{d:"Wed",p:27},{d:"Thu",p:26},{d:"Fri",p:0}];
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function switchRole(role){
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===(role==='teacher'?0:1)));
+  document.getElementById('teacher-page').classList.toggle('active',role==='teacher');
+  document.getElementById('student-page').classList.toggle('active',role==='student');
+  if(role==='teacher'){
+    document.getElementById('av').textContent='MK';
+    document.getElementById('user-name').textContent='Mr. Khan';
+    document.getElementById('av').className='avatar av-teal';
+  } else {
+    document.getElementById('av').textContent='AS';
+    document.getElementById('user-name').textContent='Aarav Sharma';
+    document.getElementById('av').className='avatar av-blue';
+  }
+}
+
+function renderAttTable(list){
+  const b=document.getElementById('att-body');
+  b.innerHTML=list.map((s,i)=>`<tr>
+    <td style="color:var(--color-text-tertiary)">${i+1}</td>
+    <td><div class="flex items-center gap-8"><div class="avatar av-teal" style="width:26px;height:26px;font-size:10px">${s.name.split(' ').map(x=>x[0]).join('').slice(0,2)}</div>${s.name}</div></td>
+    <td style="color:var(--color-text-secondary);font-size:12px">${s.roll}</td>
+    <td style="text-align:center"><button class="att-btn ${s.status==='P'?'sel-p':''}" onclick="setAtt(${s.id},'P')" title="Present">P</button></td>
+    <td style="text-align:center"><button class="att-btn ${s.status==='L'?'sel-l':''}" onclick="setAtt(${s.id},'L')" title="Late">L</button></td>
+    <td style="text-align:center"><button class="att-btn ${s.status==='A'?'sel-a':''}" onclick="setAtt(${s.id},'A')" title="Absent">A</button></td>
+    <td><input type="text" placeholder="Optional" style="width:100%;padding:4px 6px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:12px;background:var(--color-background-primary);color:var(--color-text-primary)"></td>
+  </tr>`).join('');
+}
+
+function setAtt(id,status){
+  const s=students.find(x=>x.id===id);
+  if(s)s.status=status;
+  renderAttTable(students);
+  updateStats();
+}
+
+function markAll(status){
+  students.forEach(s=>s.status=status);
+  renderAttTable(students);
+  updateStats();
+}
+
+function filterStudents(){
+  const q=document.getElementById('student-search').value.toLowerCase();
+  renderAttTable(students.filter(s=>s.name.toLowerCase().includes(q)||s.roll.toLowerCase().includes(q)));
+}
+
+function updateStats(){
+  const p=students.filter(s=>s.status==='P').length;
+  const pct=Math.round(p/students.length*100);
+  document.getElementById('t-today-pct').textContent=pct+'%';
+  document.getElementById('t-prog').style.width=pct+'%';
+}
+
+function saveAttendance(){
+  const p=students.filter(s=>s.status==='P').length;
+  const a=students.filter(s=>s.status==='A').length;
+  const l=students.filter(s=>s.status==='L').length;
+  toast(`Saved! ${p} present · ${l} late · ${a} absent`);
+}
+
+function showSummary(){
+  const p=students.filter(s=>s.status==='P').length;
+  const a=students.filter(s=>s.status==='A').length;
+  const l=students.filter(s=>s.status==='L').length;
+  sendPrompt(`Attendance summary: ${p} present, ${l} late, ${a} absent out of ${students.length} students. What should I note?`);
+}
+
+function loadClass(){
+  markAll('P');
+}
+
+function renderWeekly(){
+  const max=30;
+  const el=document.getElementById('weekly-bars');
+  el.innerHTML=weekData.map(w=>`<div class="flex items-center gap-8" style="margin-bottom:8px">
+    <span style="font-size:12px;color:var(--color-text-secondary);width:28px">${w.d}</span>
+    <div style="flex:1;height:20px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden">
+      ${w.p>0?`<div style="height:100%;width:${Math.round(w.p/max*100)}%;background:${w.p>=25?'#1D9E75':'#BA7517'};border-radius:3px;display:flex;align-items:center;padding-left:8px"><span style="font-size:11px;color:#fff;font-weight:500">${Math.round(w.p/max*100)}%</span></div>`:`<div style="height:100%;display:flex;align-items:center;padding-left:8px"><span style="font-size:11px;color:var(--color-text-tertiary)">–</span></div>`}
+    </div>
+    <span style="font-size:12px;color:var(--color-text-secondary);width:20px">${w.p||'–'}</span>
+  </div>`).join('');
+}
+
+function renderReport(){
+  const b=document.getElementById('report-body');
+  b.innerHTML=reportData.map(r=>{
+    const cls=r.pct>=90?'badge-present':r.pct>=75?'badge-late':'badge-absent';
+    const label=r.pct>=90?'Good':r.pct>=75?'Borderline':'At risk';
+    return `<tr>
+      <td><div class="flex items-center gap-8"><div class="avatar av-teal" style="width:24px;height:24px;font-size:9px">${r.name.split(' ').map(x=>x[0]).join('').slice(0,2)}</div>${r.name}</div></td>
+      <td class="green">${r.p}</td><td class="red">${r.a}</td><td class="amber">${r.l}</td>
+      <td><strong>${r.pct}%</strong></td>
+      <td><span class="badge ${cls}">${label}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderCalendar(){
+  const g=document.getElementById('cal-grid');
+  const headers=['M','T','W','T','F','S','S'];
+  let html=headers.map(d=>`<div class="cal-header">${d}</div>`).join('');
+  for(let i=0;i<0;i++)html+=`<div class="cal-day cal-empty"></div>`;
+  for(let d=1;d<=22;d++){
+    const s=calData[d];
+    const cls=s==='P'?'cal-present':s==='A'?'cal-absent':s==='L'?'cal-late':'cal-other';
+    const today=d===22?' cal-today':'';
+    html+=`<div class="cal-day ${cls}${today}" title="${s==='P'?'Present':s==='A'?'Absent':s==='L'?'Late':'–'}">${d}</div>`;
+  }
+  g.innerHTML=html;
+}
+
+function renderSchedule(){
+  const el=document.getElementById('schedule-list');
+  el.innerHTML=schedule.map(s=>{
+    const dot=s.status==='done'?'#1D9E75':s.status==='upcoming'?'#BA7517':'#B4B2A9';
+    const label=s.status==='done'?'<span class="badge badge-present">Done</span>':s.status==='upcoming'?'<span class="badge badge-late">Upcoming</span>':'<span style="font-size:12px;color:var(--color-text-tertiary)">Pending</span>';
+    return `<div class="flex items-center gap-8 justify-between" style="padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
+      <div class="flex items-center gap-8">
+        <span style="width:8px;height:8px;border-radius:50%;background:${dot};flex-shrink:0;display:inline-block"></span>
+        <div>
+          <div style="font-size:13px;font-weight:500">${s.sub}</div>
+          <div style="font-size:11px;color:var(--color-text-secondary)">${s.time} · ${s.room}</div>
+        </div>
+      </div>
+      ${label}
+    </div>`;
+  }).join('');
+}
+
+function renderSubjects(){
+  const b=document.getElementById('subject-body');
+  b.innerHTML=subjects.map(s=>{
+    const cls=s.pct>=90?'badge-present':s.pct>=75?'badge-late':'badge-absent';
+    const w=s.pct;
+    return `<tr>
+      <td><strong style="font-size:13px">${s.sub}</strong></td>
+      <td style="font-size:12px;color:var(--color-text-secondary)">${s.teacher}</td>
+      <td>${s.held}</td><td>${s.att}</td>
+      <td><div style="display:flex;align-items:center;gap:8px">
+        <div style="width:48px;height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden">
+          <div style="width:${w}%;height:100%;background:${s.pct>=90?'#1D9E75':s.pct>=75?'#BA7517':'#E24B4A'};border-radius:3px"></div>
+        </div>
+        <span style="font-size:12px;font-weight:500">${s.pct}%</span>
+      </div></td>
+      <td><span class="badge ${cls}">${s.pct>=90?'Good':s.pct>=75?'OK':'Low'}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderLeaveHistory(){
+  const el=document.getElementById('leave-history');
+  if(leaveHistory.length===0)return;
+  el.innerHTML=`<div class="card-title" style="font-size:13px;margin-bottom:8px">Recent requests</div>`+leaveHistory.map(l=>`
+    <div class="flex items-center justify-between" style="padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)">
+      <div>
+        <div style="font-size:13px">${l.reason}</div>
+        <div style="font-size:11px;color:var(--color-text-secondary)">${l.from}${l.to!==l.from?' → '+l.to:''}</div>
+      </div>
+      <span class="badge badge-present">${l.status}</span>
+    </div>
+  `).join('');
+}
+
+function submitLeave(){
+  const from=document.getElementById('leave-from').value;
+  const to=document.getElementById('leave-to').value;
+  const reason=document.getElementById('leave-reason').value;
+  if(!from||!reason){toast('Please fill in date and reason');return;}
+  leaveHistory.unshift({from,to:to||from,reason,status:"Pending"});
+  clearLeave();
+  renderLeaveHistory();
+  toast('Leave request submitted successfully');
+}
+function clearLeave(){
+  document.getElementById('leave-from').value='';
+  document.getElementById('leave-to').value='';
+  document.getElementById('leave-reason').value='';
+}
+
+renderAttTable(students);
+renderWeekly();
+renderReport();
+renderCalendar();
+renderSchedule();
+renderSubjects();
+renderLeaveHistory();
+</script>
